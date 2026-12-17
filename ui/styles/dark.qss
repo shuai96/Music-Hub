@@ -1,0 +1,650 @@
+/* =====================================================================
+   MusicHub — 现代深色主题
+   设计层次：window(#0f1115) < panel(#161a23) < card(#1c2029) < input(#12151b)
+   强调色：靛蓝 #6366f1
+   全部使用纯 QSS 绘制，不依赖任何外部图片资源。
+   ===================================================================== */
+
+* {
+    outline: none;
+}
+
+QMainWindow {
+    background: #0f1115;
+}
+
+QWidget#central_widget {
+    background: #0f1115;
+}
+
+/* ------------------------------ 基础标签 ------------------------------ */
+QLabel {
+    color: #d7dbe6;
+    background: transparent;
+}
+
+QLabel#page_title {
+    font-size: 27px;
+    font-weight: 700;
+    color: #f4f5f9;
+}
+
+QLabel#welcome_title {
+    font-size: 15px;
+    color: #9ca3af;
+}
+
+QLabel#section_title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #e8eaf0;
+}
+
+QLabel#description {
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+QLabel#empty_hint {
+    color: #7c8598;
+    font-size: 13px;
+    background: #161a23;
+    border: 1px dashed #2a2f3d;
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+
+QLabel#card_title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f3f4f8;
+}
+
+QLabel#hero_title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+QLabel#hero_subtitle {
+    font-size: 14px;
+    color: #dbe2ff;
+}
+
+QLabel#hero_glyph {
+    font-size: 76px;
+    color: rgba(255, 255, 255, 0.16);
+}
+
+QLabel#card_icon {
+    font-size: 30px;
+    color: #818cf8;
+}
+
+QLabel#card_arrow {
+    font-size: 20px;
+    color: #6b7280;
+    font-weight: 600;
+}
+
+QLabel#time_label {
+    color: #9ca3af;
+    font-size: 11px;
+    min-width: 40px;
+}
+
+QLabel#volume_icon {
+    color: #9ca3af;
+    font-size: 16px;
+}
+
+/* ------------------------------ 顶部栏 ------------------------------- */
+QWidget#header {
+    background: #12161f;
+    border-bottom: 1px solid #262b39;
+}
+
+QFrame#search_box {
+    background: #0e1117;
+    border: 1px solid #2a2f3d;
+    border-radius: 10px;
+}
+
+QLabel#search_icon {
+    color: #818cf8;
+    font-size: 17px;
+}
+
+QLineEdit#header_search {
+    background: transparent;
+    border: none;
+    color: #e8eaf0;
+    font-size: 14px;
+    padding: 0;
+    selection-background-color: #6366f1;
+}
+
+QLabel#avatar {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #6366f1, stop:1 #4338ca);
+    color: #ffffff;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    qproperty-alignment: AlignCenter;
+}
+
+QLabel#user_name {
+    color: #e8eaf0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QLabel#user_chevron {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* ------------------------------ 侧边栏 ------------------------------- */
+QWidget#sidebar {
+    background: #161a23;
+    border-right: 1px solid #262b39;
+}
+
+QLabel#logo {
+    font-size: 21px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+QLabel#logo_mark {
+    font-size: 18px;
+    color: #818cf8;
+}
+
+QLabel#logo_tagline {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+QLabel#menu_title {
+    color: #6b7280;
+    font-size: 11px;
+    font-weight: 600;
+    padding-left: 14px;
+}
+
+QPushButton#nav_button {
+    background: transparent;
+    color: #9ca3af;
+    border: none;
+    border-left: 3px solid transparent;
+    border-radius: 7px;
+    text-align: left;
+    padding: 11px 13px;
+    font-size: 14px;
+}
+
+QPushButton#nav_button:hover {
+    background: #1d2230;
+    color: #e8eaf0;
+}
+
+QPushButton#nav_button[active="true"] {
+    background: #1e2340;
+    color: #c7d2fe;
+    border-left: 3px solid #6366f1;
+    font-weight: 600;
+}
+
+QLabel#sidebar_footer {
+    color: #4b5468;
+    font-size: 11px;
+    padding-left: 14px;
+}
+
+/* ------------------------------ 通用按钮 ----------------------------- */
+QPushButton {
+    background: #232836;
+    color: #d7dbe6;
+    border: 1px solid #313749;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 13px;
+}
+
+QPushButton:hover {
+    background: #2c3343;
+    border-color: #404861;
+    color: #ffffff;
+}
+
+QPushButton:pressed {
+    background: #1b2030;
+}
+
+QPushButton:disabled {
+    background: #1b1f29;
+    color: #5b6273;
+    border-color: #252a37;
+}
+
+QPushButton#primary_button {
+    background: #6366f1;
+    color: #ffffff;
+    border: 1px solid #6366f1;
+    font-weight: 600;
+    padding: 9px 18px;
+}
+
+QPushButton#primary_button:hover {
+    background: #7376f6;
+    border-color: #818cf8;
+}
+
+QPushButton#primary_button:pressed {
+    background: #4f46e5;
+}
+
+QPushButton#toolbar_button {
+    background: #252b3a;
+    border-color: #343c50;
+}
+
+/* ------------------------------ 输入框 ------------------------------- */
+QLineEdit {
+    background: #12151b;
+    color: #e8eaf0;
+    border: 1px solid #2a2f3d;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    selection-background-color: #6366f1;
+    selection-color: #ffffff;
+}
+
+QLineEdit:hover {
+    border-color: #3a4155;
+}
+
+QLineEdit:focus {
+    border-color: #6366f1;
+}
+
+/* ------------------------------ 播放条 ------------------------------- */
+QWidget#player_bar {
+    background: #141821;
+    border-top: 1px solid #2a2f3d;
+}
+
+QLabel#cover_placeholder {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #4338ca, stop:1 #2563eb);
+    color: #e0e7ff;
+    border-radius: 9px;
+    font-size: 24px;
+    qproperty-alignment: AlignCenter;
+}
+
+QLabel#player_title {
+    color: #f3f4f8;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QLabel#player_subtitle {
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+QPushButton#transport_button {
+    background: transparent;
+    color: #9ca3af;
+    border: none;
+    border-radius: 17px;
+    font-size: 17px;
+    padding: 0;
+    min-width: 34px;
+    max-width: 34px;
+    min-height: 34px;
+    max-height: 34px;
+}
+
+QPushButton#transport_button:hover {
+    background: #262c3b;
+    color: #ffffff;
+}
+
+QPushButton#transport_button:pressed {
+    background: #1d2230;
+}
+
+QPushButton#play_button {
+    background: #6366f1;
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    font-size: 17px;
+    padding: 0;
+    min-width: 40px;
+    max-width: 40px;
+    min-height: 40px;
+    max-height: 40px;
+}
+
+QPushButton#play_button:hover {
+    background: #818cf8;
+}
+
+QPushButton#play_button:pressed {
+    background: #4f46e5;
+}
+
+/* --------------------------- 正在播放 / 歌词 ------------------------- */
+/* 歌词滚动区复用上方通用 QScrollArea / QWidget#results_widget 样式，
+   此处仅定义歌词行本身，不影响其它控件。 */
+QLabel#lyric_line {
+    color: #7c8598;
+    font-size: 15px;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+QLabel#lyric_line_active {
+    color: #a5b4fc;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+/* ------------------------------ 滑块 --------------------------------- */
+QSlider::groove:horizontal {
+    height: 4px;
+    background: #2a2f3d;
+    border-radius: 2px;
+}
+
+QSlider::sub-page:horizontal {
+    background: #6366f1;
+    border-radius: 2px;
+}
+
+QSlider::add-page:horizontal {
+    background: #2a2f3d;
+    border-radius: 2px;
+}
+
+QSlider::handle:horizontal {
+    background: #e8eaf0;
+    border: 2px solid #6366f1;
+    width: 12px;
+    height: 12px;
+    margin: -5px 0;
+    border-radius: 7px;
+}
+
+QSlider::handle:horizontal:hover {
+    background: #ffffff;
+    border-color: #818cf8;
+}
+
+QSlider::handle:horizontal:pressed {
+    background: #c7d2fe;
+}
+
+/* ------------------------------ 滚动区域 ----------------------------- */
+QScrollArea {
+    background: #0f1115;
+    border: none;
+}
+
+QScrollArea > QWidget {
+    background: #0f1115;
+}
+
+QWidget#results_widget {
+    background: #0f1115;
+}
+
+/* ------------------------------ 滚动条 ------------------------------- */
+QScrollBar:vertical {
+    background: transparent;
+    width: 12px;
+    margin: 2px 2px;
+}
+
+QScrollBar::handle:vertical {
+    background: #363d4e;
+    border-radius: 4px;
+    min-height: 32px;
+    margin: 2px 3px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #4a5469;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0;
+    background: transparent;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background: transparent;
+}
+
+QScrollBar:horizontal {
+    background: transparent;
+    height: 12px;
+    margin: 2px;
+}
+
+QScrollBar::handle:horizontal {
+    background: #363d4e;
+    border-radius: 4px;
+    min-width: 32px;
+    margin: 3px 2px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: #4a5469;
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    width: 0;
+    background: transparent;
+}
+
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+    background: transparent;
+}
+
+/* ------------------------------ 卡片 --------------------------------- */
+QFrame#hero_card {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #312e81, stop:0.55 #4f46e5,
+                                stop:1 #1d4ed8);
+    border: 1px solid #4f46e5;
+    border-radius: 16px;
+}
+
+QFrame#category_card {
+    background: #1c2029;
+    border: 1px solid #2a2f3d;
+    border-radius: 14px;
+}
+
+QFrame#category_card:hover {
+    background: #22283a;
+    border-color: #6366f1;
+}
+
+QFrame#result_row {
+    background: #1c2029;
+    border: 1px solid #2a2f3d;
+    border-radius: 10px;
+}
+
+QFrame#result_row:hover {
+    background: #22283a;
+    border-color: #3a4258;
+}
+
+QFrame#recent_card,
+QFrame#settings_card,
+QFrame#empty_state {
+    background: #1c2029;
+    border: 1px solid #2a2f3d;
+    border-radius: 12px;
+}
+
+/* ------------------------------ 徽章 --------------------------------- */
+QLabel#badge_playable,
+QLabel#badge_link,
+QLabel#badge_playlist,
+QLabel#badge_info {
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 3px 9px;
+}
+
+QLabel#badge_playable {
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+QLabel#badge_link {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+QLabel#badge_playlist {
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.14);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+QLabel#badge_info {
+    color: #9ca3af;
+    background: #262b39;
+    border: 1px solid #313749;
+}
+
+/* ------------------------------ 空状态 ------------------------------- */
+QLabel#empty_icon {
+    font-size: 46px;
+    color: #3d465b;
+    qproperty-alignment: AlignCenter;
+}
+
+QLabel#empty_title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #c7cede;
+    qproperty-alignment: AlignCenter;
+}
+
+QLabel#empty_subtitle {
+    font-size: 13px;
+    color: #6b7280;
+    qproperty-alignment: AlignCenter;
+}
+
+/* ------------------------------ 表格 --------------------------------- */
+QTableWidget#music_table {
+    background: #171b23;
+    alternate-background-color: #1c2029;
+    color: #d7dbe6;
+    border: 1px solid #2a2f3d;
+    border-radius: 12px;
+    gridline-color: transparent;
+    selection-background-color: #313a6b;
+    selection-color: #ffffff;
+    padding: 4px;
+}
+
+QTableWidget#music_table::item {
+    padding: 9px 10px;
+    border-bottom: 1px solid #232838;
+}
+
+QTableWidget#music_table::item:hover {
+    background: #22283a;
+}
+
+QTableWidget#music_table::item:selected {
+    background: #313a6b;
+    color: #ffffff;
+}
+
+QHeaderView::section {
+    background: #202532;
+    color: #9ca3af;
+    border: none;
+    border-bottom: 1px solid #313749;
+    padding: 10px;
+    font-weight: 600;
+    text-align: left;
+}
+
+/* ------------------------------ 列表 --------------------------------- */
+QListWidget#fancy_list {
+    background: #171b23;
+    border: 1px solid #2a2f3d;
+    border-radius: 12px;
+    color: #d7dbe6;
+    padding: 6px;
+}
+
+QListWidget#fancy_list::item {
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+QListWidget#fancy_list::item:hover {
+    background: #22283a;
+}
+
+QListWidget#fancy_list::item:selected {
+    background: #313a6b;
+    color: #ffffff;
+}
+
+/* ------------------------------ 选项卡 ------------------------------- */
+QTabWidget::pane {
+    background: #171b23;
+    border: 1px solid #2a2f3d;
+    border-radius: 10px;
+    top: -1px;
+}
+
+QTabBar::tab {
+    background: transparent;
+    color: #9ca3af;
+    padding: 8px 16px;
+    margin-right: 4px;
+    border-radius: 8px;
+}
+
+QTabBar::tab:hover {
+    color: #e8eaf0;
+}
+
+QTabBar::tab:selected {
+    background: #2a3040;
+    color: #e8eaf0;
+}
+
+/* ------------------------------ 通用 Frame --------------------------- */
+QFrame {
+    background: transparent;
+}

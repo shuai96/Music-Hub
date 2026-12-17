@@ -1,0 +1,17 @@
+# MusicHub 运行依赖。
+# 版本与当前虚拟环境一致，本文件是依赖的唯一事实源；pyproject.toml 不重复声明依赖。
+PySide6==6.12.1
+SQLAlchemy==2.1.10
+Alembic==1.20.1
+Pydantic==2.14.4
+pydantic-settings==2.16.4
+httpx==0.29.0
+python-dotenv==1.2.4
+pytest==9.2.0
+
+# 阶段 8：本地音频标签读写（纯 Python 包，随 venv 安装）。
+mutagen==1.48.1
+
+# 以下依赖暂不引入，等对应阶段开始后再添加：
+# - mpv 绑定（如 python-mpv）：播放内核（阶段 4）
+# - feedparser：播客 RSS（暂缓 / DEFERRED，当前不引入，也不写任何播客订阅代码）
